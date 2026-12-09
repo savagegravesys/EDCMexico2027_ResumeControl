@@ -1,131 +1,377 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-<meta charset="utf-8">
-<title>EDC México 2027 · Cuentas</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>
-:root{--bg:#f6f4fb;--card:#fff;--tx:#1b1530;--mu:#6b6485;--ac:#7c3aed;--ac2:#ec4899;--ok:#16a34a;--bad:#dc2626;--bd:#e3def0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0a1c;--card:#171230;--tx:#f1ecff;--mu:#a69fc4;--ac:#a78bfa;--ac2:#f472b6;--ok:#4ade80;--bad:#f87171;--bd:#2c2552;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0d0a1c;--card:#171230;--tx:#f1ecff;--mu:#a69fc4;--ac:#a78bfa;--ac2:#f472b6;--ok:#4ade80;--bad:#f87171;--bd:#2c2552;color-scheme:dark}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:1000px;margin:0 auto;padding:16px}
-h1{margin:8px 0 2px;font-size:1.6rem;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{font-size:1.1rem;margin:28px 0 10px}
-.sub{color:var(--mu);margin:0 0 8px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
-.stats{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}
-.stats .card{margin:0;text-align:center}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-table{border-collapse:collapse;width:100%;font-size:.9rem}
-th,td{padding:7px 8px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
-th:first-child,td:first-child{text-align:left}
-th{color:var(--mu);font-weight:500}
-.tw{overflow-x:auto}
-.big{font-size:1.4rem;font-weight:700}
-.bad{color:var(--bad)}.ok{color:var(--ok)}.mu{color:var(--mu);font-size:.88rem}
-.bar{height:6px;background:var(--bd);border-radius:4px;min-width:60px;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2))}
-.pay{background:var(--bg);border-radius:8px;padding:6px 8px;margin-top:6px;font-size:.88rem;word-break:break-word;white-space:normal}
-.line{border-top:1px solid var(--bd);padding:8px 0}
-[hidden]{display:none!important}
-#lock{max-width:420px;margin:12vh auto;padding:16px}
-#lock input[type=password],#lock input[type=email]{width:100%;padding:10px;margin:8px 0 10px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit}
-#lock button{margin-top:10px;cursor:pointer;background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:600}
-#out{cursor:pointer;background:transparent;color:var(--mu);border:1px solid var(--bd);border-radius:10px;padding:6px 12px;font:inherit;font-size:.85rem}
-</style>
+  <meta charset="utf-8">
+  <title>EDC México 2027 · Cuentas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>
+    :root {
+      --bg: #f6f4fb;
+      --card: #fff;
+      --tx: #1b1530;
+      --mu: #6b6485;
+      --ac: #7c3aed;
+      --ac2: #ec4899;
+      --ok: #16a34a;
+      --bad: #dc2626;
+      --bd: #e3def0;
+      color-scheme: light;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0d0a1c;
+        --card: #171230;
+        --tx: #f1ecff;
+        --mu: #a69fc4;
+        --ac: #a78bfa;
+        --ac2: #f472b6;
+        --ok: #4ade80;
+        --bad: #f87171;
+        --bd: #2c2552;
+        color-scheme: dark
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0d0a1c;
+      --card: #171230;
+      --tx: #f1ecff;
+      --mu: #a69fc4;
+      --ac: #a78bfa;
+      --ac2: #f472b6;
+      --ok: #4ade80;
+      --bad: #f87171;
+      --bd: #2c2552;
+      color-scheme: dark
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--tx);
+      font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 16px
+    }
+
+    h1 {
+      margin: 8px 0 2px;
+      font-size: 1.6rem;
+      background: linear-gradient(90deg, var(--ac), var(--ac2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      margin: 28px 0 10px
+    }
+
+    .sub {
+      color: var(--mu);
+      margin: 0 0 8px
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px
+    }
+
+    .grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr))
+    }
+
+    .stats {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(3, 1fr)
+    }
+
+    .stats .card {
+      margin: 0;
+      text-align: center
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: .9rem
+    }
+
+    th,
+    td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--bd);
+      text-align: right;
+      white-space: nowrap
+    }
+
+    th:first-child,
+    td:first-child {
+      text-align: left
+    }
+
+    th {
+      color: var(--mu);
+      font-weight: 500
+    }
+
+    .tw {
+      overflow-x: auto
+    }
+
+    .big {
+      font-size: 1.4rem;
+      font-weight: 700
+    }
+
+    .bad {
+      color: var(--bad)
+    }
+
+    .ok {
+      color: var(--ok)
+    }
+
+    .mu {
+      color: var(--mu);
+      font-size: .88rem
+    }
+
+    .bar {
+      height: 6px;
+      background: var(--bd);
+      border-radius: 4px;
+      min-width: 60px;
+      overflow: hidden
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--ac), var(--ac2))
+    }
+
+    .pay {
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 6px 8px;
+      margin-top: 6px;
+      font-size: .88rem;
+      word-break: break-word;
+      white-space: normal
+    }
+
+    .line {
+      border-top: 1px solid var(--bd);
+      padding: 8px 0
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    #lock {
+      max-width: 420px;
+      margin: 12vh auto;
+      padding: 16px
+    }
+
+    #lock input[type=password],
+    #lock input[type=email] {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--bd);
+      background: var(--card);
+      color: var(--tx);
+      font: inherit
+    }
+
+    #lock button {
+      margin-top: 10px;
+      cursor: pointer;
+      background: linear-gradient(90deg, var(--ac), var(--ac2));
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font: inherit;
+      font-weight: 600
+    }
+
+    #out {
+      cursor: pointer;
+      background: transparent;
+      color: var(--mu);
+      border: 1px solid var(--bd);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font: inherit;
+      font-size: .85rem
+    }
+  </style>
 </head>
+
 <body>
-<section id="lock"><div class="card"><h1>EDC México 2027</h1><p class="sub">Entra con tu correo y tu contraseña para ver tus cuentas.</p>
-<input id="em" type="email" placeholder="Correo" autocomplete="username"><input id="pw" type="password" placeholder="Contraseña" autocomplete="current-password">
-<label class="mu"><input id="rm" type="checkbox" checked style="width:auto;margin-right:6px">Recordar en este dispositivo</label><br><button id="go">Entrar</button><p class="bad" id="le"></p></div></section>
-<main id="app" hidden>
-<div class="row"><h1>EDC México 2027 · Cuentas del grupo</h1><button id="out">Cerrar sesión</button></div>
-<p class="sub" id="upd"></p>
-<div class="stats" id="stats"></div>
-<h2>Por concepto</h2><div class="card tw" id="conc"></div>
-<h2 id="mxh">Cuánto lleva pagado cada quien</h2><div class="card tw" id="matrix"></div>
-<h2 id="dth">Detalle por persona</h2><div class="grid" id="cards"></div>
-</main>
-<script id="data" type="application/json">[{"s":"2RpZbDhVNs4+UiuxP2zkIg==","v":"L4ozJvocdE3AL3zH","c":"BHSf3b8jLWSQsCvXSqp3MoiEXlc3CUQav2X4Qft33pKgnvcXb8FrvBHxacgt1N6TP8jx9g7c8T1loNL7DH3sXkLysylfnsJ+l7NM8qdxhJanx6Qo6keVwSxFUbSMJtWi8wpZ1AVyZ/Xmfy/z7+OmJxCrLQDJgGFbArZmpiQkStbN5qmADRPh5JJE+RYEcGFIOEDInPj8LPVBL1bmq8grIDl4PJEygoNVJvjOXCkJbHxmcEL3AGjIEWsX8HEaiIyZJxkO8nNfAstaakar40bbHNRjT4qZhJDGn+CTf5U8qXqXjtJDJCU32wuM6orxQcDP8xUFkYI0OWdtbzRbg3lCklg/igNX2qjXCVi+4CfZ2OS1Z3h+5QkrbutYmsn0xdrc3zICyYd48YEdphYWT/Iz7bujAYGv/Ezo/TNalnAHZCcyWuQVO/yKZiQ7+LjTg+cV/RsE1kkn7wMRvXy7ve472fxemup0PwqbOJbBs5e8F9eAMOh2Ml1jCVMhidAle6WdPMYPad8lSZ/2YQg0Wn9OwLnCtceACRXuTJcCirw2lS5/+t/+vaEEZAGSzQG2tIud/LKB6qAlj3dOg1GBgEwqGjBdEYmJwi0a0ByXZQ8O6H9FYwItk36Waru4iXKZsoPU1njhIelo+S4HeZ7Q3qhgHMqg0u+E9Tlq+m6e8lPiwR5aQrgYdp/FxQezNct0xXWYChczYBYmc5QLEU+1ZH3iOdKJob6bE1imQZAD7nU5nF61E4RGTYNgmI8JdJM+BP6u6HJTMCAUeROduZf2kdT9csanbkIpUTd7dPsP8XHS/c/WaLelnHu3VPe6dzsFhXlhDWcNb+hJBe6rMgomwZ4vFMmUfFX9XMObb7z6yhPooz6NokDT5dizQDiflnXOkNviy0OyS+RTD5odJvUBDQ3BGq/frOaeNpqRuUuCeK54hx/GECdhWqLzWsHcaai7ZcC9CC4XGGz7xNuNppCxg1cMjoK/KA==","i":600000},{"s":"owoBJuXXQTQDy0U7UGCavA==","v":"cPfQMAWrLuPaxjIO","c":"XaiFZP8oW3Ykb6oShDnOmLkxRXfWCoU1rE38KO9lCYyYFUxT/FjIifJO3dly3htFZMF6toFhsncIYTlW+USY/oDEQqoQZ9B5Q2SQB3yujd6sLsPs+xW56bo7m9ngAIsJPUiZTE7YzclS8GoT6KbRvNjDGDSrHiLPm/QHqyjTtQpIJ4WQqr4wr39GQ2j9UapYyCIDjQk0nFjeHx8sHKNdXnl81lBW6ADLUUzNFKCH24QNHtagID52+kLr/lGfXbW/WV6OHn0tYzm8HGdz9iTWISTEy4uI5MA+452rL/AEzVlGnJ+SXR1zj0jLTlvr8TcsdD+jP046i6HoP9hPRLLNbJbE1VW2tbdqEmLZ3/U55Z09tzNU8I/kVBngrhCtMXmBk8m2oGUU4WnNavJb6Pm1Zmsy+fvcGzP2++vinzvGSbas2A4WtGHqgD81Wg3j2JIcOZGeryhPhkRTwOSPfpj20I5rf1xAshZStz7e/8AJ+0SE5IOV6b/aRqGftpJ0FXi9pR8FHUyfA49y+ygM69wmRsDhFriAOaWvuNsp1CqHYEdULYgTvrDx6l2LGynFiatA4RX9DDH0cOwfG6y9t20r9vOh3aLdBPeHiTKoXcaL0S9MPr1evmzQMALer8sShhnMb1iXL1mvrBX7EA/68i60tTB1SC5+Haggsc5AKE5Rz1Ak9N7RV141UDUGWDTdsWT+qpJrXxOWGxBWyRr+lOWJTGelCeBL26JZNKsEIxCx00TdNTUclZ/65kHMaD4+f1zUjkGorX1pR1DZGQ0szztPa7MKMMe8K1NmzUpix/bNC1wE9TIY3mMLj4saSw==","i":600000}]</script>
-<script>
-const $=id=>document.getElementById(id);
-const mx=c=>(c/100).toLocaleString('es-MX',{style:'currency',currency:'MXN'});
-function h(t,a,...k){const e=document.createElement(t);for(const x in a||{}){if(x==='class')e.className=a[x];else e.setAttribute(x,a[x])}k.flat().forEach(c=>{if(c!=null)e.append(c)});return e}
-function bar(p){const i=h('i');i.style.width=Math.max(0,Math.min(100,p))+'%';return h('div',{class:'bar'},i)}
-const stat=(l,v,c)=>h('div',{class:'card'},h('div',{class:'mu'},l),h('div',{class:'big'+(c?' '+c:'')},v));
-function start(D){
-  const me=D.mode==='me',nm=id=>(D.people.find(p=>p.id===id)||{}).name||'(eliminado)';
-  $('upd').textContent=(me?'Hola, '+nm(D.me).split(' ')[0]+' · ':'')+'actualizado el '+D.updated;
-  const paid={};D.payments.forEach(p=>{const k=p.concept+'|'+p.from;paid[k]=(paid[k]||0)+p.cents});
-  const info={};
-  D.concepts.forEach(c=>{const rows={};let pend=0,coll=0;
-    Object.keys(c.shares||{}).forEach(pid=>{const sh=c.shares[pid],pd=paid[c.id+'|'+pid]||0;
-      if(pid===c.payer){rows[pid]={sh,pd:sh,rem:0,self:true};return}
-      const rem=Math.max(0,sh-pd);rows[pid]={sh,pd,rem};pend+=rem;coll+=Math.min(sh,pd)});
-    info[c.id]={rows,pend,coll}});
-  const cs=[...D.concepts].sort((a,b)=>(a.ts||0)-(b.ts||0));
-  const tot=cs.reduce((s,c)=>s+c.total,0),pend=cs.reduce((s,c)=>s+info[c.id].pend,0),coll=cs.reduce((s,c)=>s+info[c.id].coll,0);
-  $('stats').append(stat('Gasto total del viaje',mx(tot)),stat(me?'Has aportado':'Ya reembolsado',mx(coll),'ok'),stat(me?'Te falta':'Por pagar',mx(pend),'bad'));
-  const cc=$('conc');
-  if(!cs.length)cc.append(h('span',{class:'mu'},'Todavía no hay conceptos.'));
-  else{
-    const heads=me?['Concepto','Total','Lo pagó','Tu parte','Aportado','Falta']:['Concepto','Total','Lo adelantó','Cobrado','Pendiente','Avance'];
-    const t=h('table',null,h('thead',null,h('tr',null,heads.map(x=>h('th',null,x))))),b=h('tbody');
-    cs.forEach(c=>{const i=info[c.id];
-      if(me){const r=i.rows[D.me],ok=r&&!r.self;
-        b.append(h('tr',null,h('td',null,c.name),h('td',null,mx(c.total)),h('td',null,nm(c.payer)),h('td',null,ok?mx(r.sh):'—'),h('td',null,ok?mx(r.pd):'—'),h('td',{class:ok?(r.rem?'bad':'ok'):''},ok?(r.rem?mx(r.rem):'✓'):'—')))}
-      else{const base=c.total-(c.shares&&c.shares[c.payer]||0);
-        b.append(h('tr',null,h('td',null,c.name),h('td',null,mx(c.total)),h('td',null,nm(c.payer)),h('td',{class:'ok'},mx(i.coll)),h('td',{class:i.pend?'bad':'ok'},mx(i.pend)),h('td',null,bar(base?i.coll/base*100:100))))}});
-    t.append(b);cc.append(t)}
-  if(me){$('mxh').hidden=true;$('matrix').hidden=true;$('dth').textContent='Tu detalle'}
-  else if(!cs.length||!D.people.length)$('matrix').append(h('span',{class:'mu'},'Aquí aparecerá la tabla cuando haya datos.'));
-  else{const t=h('table',null,h('thead',null,h('tr',null,h('th',null,'Persona'),cs.map(c=>h('th',null,c.name)),h('th',null,'Debe')))),b=h('tbody');
-    D.people.forEach(p=>{let debe=0;const tr=h('tr',null,h('td',null,p.name));
-      cs.forEach(c=>{const r=info[c.id].rows[p.id];
-        if(!r)tr.append(h('td',{class:'mu'},'—'));
-        else if(r.self)tr.append(h('td',{class:'ok'},'adelantó '+mx(c.total)));
-        else{debe+=r.rem;tr.append(h('td',{class:r.rem?'':'ok'},mx(r.pd)+' / '+mx(r.sh)))}});
-      tr.append(h('td',{class:debe?'bad':'ok'},debe?mx(debe):'✓'));b.append(tr)});
-    t.append(b);$('matrix').append(t)}
-  (me?D.people.filter(p=>p.id===D.me):D.people).forEach(p=>{
-    const mine=cs.filter(c=>c.shares&&c.shares[p.id]!=null);let debe=0,pagado=0;const payers={};
-    const body=h('div');
-    if(!mine.length)body.append(h('div',{class:'mu'},'Sin conceptos asignados.'));
-    else{const t=h('table',null,h('thead',null,h('tr',null,['Concepto','Su parte','Pagado','Falta'].map(x=>h('th',null,x))))),tb=h('tbody');
-      mine.forEach(c=>{const r=info[c.id].rows[p.id];
-        if(r.self){tb.append(h('tr',null,h('td',null,c.name),h('td',null,mx(r.sh)),h('td',{class:'ok',colspan:'2'},'Lo adelantó')));return}
-        debe+=r.rem;pagado+=Math.min(r.sh,r.pd);if(r.rem)payers[c.payer]=1;
-        tb.append(h('tr',null,h('td',null,c.name+' → '+nm(c.payer)),h('td',null,mx(r.sh)),h('td',null,mx(r.pd)),h('td',{class:r.rem?'bad':'ok'},r.rem?mx(r.rem):'✓')))});
-      t.append(tb);body.append(h('div',{class:'tw'},t));
-      body.append(h('div',{class:'line row'},h('span',{class:'mu'},'Pagado '+mx(pagado)),h('span',{class:debe?'big bad':'big ok'},debe?(me?'Te falta ':'Debe ')+mx(debe):'Al corriente ✓')));
-      Object.keys(payers).forEach(id=>{const q=D.people.find(x=>x.id===id)||{};
-        body.append(h('div',{class:'pay'},h('b',null,'Depositar a '+(q.name||'?')+': '),q.pay||'pídele los datos de depósito'))})}
-    const cob=[];cs.filter(c=>c.payer===p.id).forEach(c=>{Object.keys(info[c.id].rows).forEach(pid=>{const r=info[c.id].rows[pid];if(!r.self&&r.rem)cob.push([nm(pid),c.name,r.rem])})});
-    if(cob.length)body.append(h('div',{class:'line'},h('div',{class:'mu'},'Por cobrar: '+mx(cob.reduce((s,x)=>s+x[2],0))),cob.map(x=>h('div',{class:'mu'},x[0]+' · '+x[1]+' · '+mx(x[2])))));
-    $('cards').append(h('div',{class:'card'},h('b',null,p.name),body));
-  });
-}
-const B=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
-async function dec(E,em,pw){
-  const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(em+'\n'+pw),'PBKDF2',false,['deriveKey']);
-  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:B(E.s),iterations:E.i,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
-  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:B(E.v)},key,B(E.c))));
-}
-async function enter(em,pw,remember,silent){
-  em=em.trim().toLowerCase();pw=pw.trim();$('le').textContent='';
-  let D=null;
-  try{for(const E of JSON.parse($('data').textContent)){try{D=await dec(E,em,pw);break}catch(e){}}}catch(e){}
-  if(!D){try{localStorage.removeItem('edc_cred')}catch(_){}if(!silent)$('le').textContent='Correo o contraseña incorrectos.';return}
-  if(remember){try{localStorage.setItem('edc_cred',JSON.stringify([em,pw]))}catch(e){}}
-  $('lock').hidden=true;$('app').hidden=false;start(D);
-}
-$('out').onclick=()=>{try{localStorage.removeItem('edc_cred')}catch(e){}location.reload()};
-$('go').onclick=()=>enter($('em').value,$('pw').value,$('rm').checked,false);
-$('pw').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
-try{const c=JSON.parse(localStorage.getItem('edc_cred')||'null');if(c)enter(c[0],c[1],true,true)}catch(e){}
-</script>
+  <section id="lock">
+    <div class="card">
+      <h1>EDC México 2027</h1>
+      <p class="sub">Entra con tu correo y tu contraseña para ver tus cuentas.</p>
+      <input id="em" type="email" placeholder="Correo" autocomplete="username"><input id="pw" type="password"
+        placeholder="Contraseña" autocomplete="current-password">
+      <label class="mu"><input id="rm" type="checkbox" checked style="width:auto;margin-right:6px">Recordar en este
+        dispositivo</label><br><button id="go">Entrar</button>
+      <p class="bad" id="le"></p>
+    </div>
+  </section>
+  <main id="app" hidden>
+    <div class="row">
+      <h1>EDC México 2027 · Cuentas del grupo</h1><button id="out">Cerrar sesión</button>
+    </div>
+    <p class="sub" id="upd"></p>
+    <div class="stats" id="stats"></div>
+    <h2>Por concepto</h2>
+    <div class="card tw" id="conc"></div>
+    <h2 id="mxh">Cuánto lleva pagado cada quien</h2>
+    <div class="card tw" id="matrix"></div>
+    <h2 id="dth">Detalle por persona</h2>
+    <div class="grid" id="cards"></div>
+  </main>
+  <script id="data"
+    type="application/json">[{"s":"viuKFeRElpbvBEiQ9Dxmng==","v":"9DLTduj0ZhMauM44","c":"bDg5XCJRPYKdjYrm37VeqkxBXUh40x9mIC7KvKSzoEX+hEeRer2tILC8+HjdMl+5UjnJjGUWIAW4qPgrcWNO/cVJgP9i7KwULcLcXy7fE2zwNgR2wWtrpRjHmVcrIaxwnGNFEF5aMspaHzWiLkJ780JirD5MNrOU5JVIsnw1499hH88+MhaZPYkGG8BlMxWbGrZzV9r5Vl/0DaKwATU84WtBp8raAa5x1VBgfDEhgWClUinmYUWJ1nQDYLp8Ehn9J1m7FoZty67fl2/ghxNGyqLHvD8gK/uTg2PrC35DBm8GOH8HkkJy34sBNnsHD1Egi7m3r8B9UfNCwklbHPcwazXVHPrrVvdOsQtTiaj+hp8Th4QB5aCQ5V91KgrtFYOggHR+w8NM90puAqDhGLj9o6H4c3HFsOay4ZQ448jiiKC4EClgEaF1Pwyo52JCCbYB1YKs0buIiQ9rpCryEiPIjb5vmnL88bC45omaUCUPHg8X/ue76ZCFio8kE4g2UzBxoCH/u5Q2waYcJOH+Jqbv0GI+jo/LMZRQB6Jbdp6oUFssgZi33/bNSD5FMmV+97/kJB93XGJoK+APUKZW5DLXM6HEmTTjWqBJ2TaDiD5yQK60hSovk3mPZSLZmG/zR4bzPVqRsbSoTBVuuYx3TCpPlhMob5378fbO9gxdoGwwZ0RsbG9Nkaujp4swbqQ0sWW3ityRAmmPtIRpa6CfRq0bPeI8N+8n3TKN/URZ0N+ybFYBsvNirxWxhiVApLqlibbMqWPs4ySWU+rGxqKeshW4PfWIyZjst928OqEz7sp0PAWzRwH9YWImRbN4ZWXduFMw7XGPx23gZ+T0Bjc1zMVwyNxfCFGJSNjhkPGT68vbZBvMxLJccejzVcyZUR6ZaBzchhghLB53lDSgIHHbjUwIj1+UwhVj0rzs3+jWYRhQxnVQQWZDLGjlD5RrCxokGwtMEpa9SylCKutODLXEIDHERppuI2z+ghykMrFC4cDYkg==","i":600000},{"s":"iIZD0coso/ysorf6mG3/NQ==","v":"bXvZvD4tENLEfS94","c":"ut2D2cwEczlpgilDF3TA9dCYV5I38FqwSGSsHOszN4LgmBqvpJLdv9TnZwXvt9Bp+CX1SkC4zP7zsyMb7dDY0hPyAb+fzAKAWxbqDhbK8gHh1xD7T/xStN0rQhqvhtb2Ms0ts0hT1GsSqxQw7YCeimnzBtqZk9+uBqGtQKRYmnJQ/LUCZdLt/8Wgs/d2ce3StBkH/TLTqhxbK6rM/wfcD6XeKxSd48Jt/qVsuGrsUbbbImnDO86cKpMPdZ86/dJ3yzmPUBPWkjb8RwSHE3Tu3/IbiIetI6ad7owqHQsK/h8mcHP+1W8xyKlYagKYrjDkqUR9XtJQ5YbOr4zVxQeTt82BdzeTgflHVnNC7IvgjLMfP3o4w5EtToIXbvnFsOSd7WxpSdbzhLxz6iG1Uho52zWzQKhKEyOeNOKYtu9/2pos3kKMcjl+2EhQCv2fcezCLQZIVEiCu/pz+Dv61P6Ck7EoMCKrLJgR8AqECe7UcK1rvLOMAGOd1ab3PCaBE1vPCo4ijkmqWHucYTuJKSfNj9yLpiVsYLlPg5LSHNfZYL/pJUIzFdfZFzcmejznT4oxVBI4qS241wiqHY1UOeOlSnTM59PPER5WzfkedYfaWNTD3MXGoQqGp3qpSEFlgRjh38p/qLazDQu6nrUSoyW2rBetwFumPNeaz5uHq5RJcyvBOdQ5T6WuQlwFc8rq2aXBlVB+5eaJaHDISnReawtZSlPDcCnP43rfxUTrv335ay7VdumGfQREFljmep0/Tx9/CWxL39VW7N9jPzZwONUgPtOXGwds6pu62HlaPlfm+mr4HCfsmJNBJwjhSryyvhhlVIvoQ7I/cA==","i":600000}]</script>
+  <script>
+    const $ = id => document.getElementById(id);
+    const mx = c => (c / 100).toLocaleString('es-MX', { style: 'currency', currency: 'MXN' });
+    function h(t, a, ...k) { const e = document.createElement(t); for (const x in a || {}) { if (x === 'class') e.className = a[x]; else e.setAttribute(x, a[x]) } k.flat().forEach(c => { if (c != null) e.append(c) }); return e }
+    function bar(p) { const i = h('i'); i.style.width = Math.max(0, Math.min(100, p)) + '%'; return h('div', { class: 'bar' }, i) }
+    const stat = (l, v, c) => h('div', { class: 'card' }, h('div', { class: 'mu' }, l), h('div', { class: 'big' + (c ? ' ' + c : '') }, v));
+    function start(D) {
+      const me = D.mode === 'me', nm = id => (D.people.find(p => p.id === id) || {}).name || '(eliminado)';
+      $('upd').textContent = (me ? 'Hola, ' + nm(D.me).split(' ')[0] + ' · ' : '') + 'actualizado el ' + D.updated;
+      const paid = {}; D.payments.forEach(p => { const k = p.concept + '|' + p.from; paid[k] = (paid[k] || 0) + p.cents });
+      const info = {};
+      D.concepts.forEach(c => {
+        const rows = {}; let pend = 0, coll = 0;
+        Object.keys(c.shares || {}).forEach(pid => {
+          const sh = c.shares[pid], pd = paid[c.id + '|' + pid] || 0;
+          if (pid === c.payer) { rows[pid] = { sh, pd: sh, rem: 0, self: true }; return }
+          const rem = Math.max(0, sh - pd); rows[pid] = { sh, pd, rem }; pend += rem; coll += Math.min(sh, pd)
+        });
+        info[c.id] = { rows, pend, coll }
+      });
+      const cs = [...D.concepts].sort((a, b) => (a.ts || 0) - (b.ts || 0));
+      const tot = cs.reduce((s, c) => s + c.total, 0), pend = cs.reduce((s, c) => s + info[c.id].pend, 0), coll = cs.reduce((s, c) => s + info[c.id].coll, 0);
+      $('stats').append(stat('Gasto total del viaje', mx(tot)), stat(me ? 'Has aportado' : 'Ya reembolsado', mx(coll), 'ok'), stat(me ? 'Te falta' : 'Por pagar', mx(pend), 'bad'));
+      const cc = $('conc');
+      if (!cs.length) cc.append(h('span', { class: 'mu' }, 'Todavía no hay conceptos.'));
+      else {
+        const heads = me ? ['Concepto', 'Total', 'Lo pagó', 'Tu parte', 'Aportado', 'Falta'] : ['Concepto', 'Total', 'Lo adelantó', 'Cobrado', 'Pendiente', 'Avance'];
+        const t = h('table', null, h('thead', null, h('tr', null, heads.map(x => h('th', null, x))))), b = h('tbody');
+        cs.forEach(c => {
+          const i = info[c.id];
+          if (me) {
+            const r = i.rows[D.me], ok = r && !r.self;
+            b.append(h('tr', null, h('td', null, c.name), h('td', null, mx(c.total)), h('td', null, nm(c.payer)), h('td', null, ok ? mx(r.sh) : '—'), h('td', null, ok ? mx(r.pd) : '—'), h('td', { class: ok ? (r.rem ? 'bad' : 'ok') : '' }, ok ? (r.rem ? mx(r.rem) : '✓') : '—')))
+          }
+          else {
+            const base = c.total - (c.shares && c.shares[c.payer] || 0);
+            b.append(h('tr', null, h('td', null, c.name), h('td', null, mx(c.total)), h('td', null, nm(c.payer)), h('td', { class: 'ok' }, mx(i.coll)), h('td', { class: i.pend ? 'bad' : 'ok' }, mx(i.pend)), h('td', null, bar(base ? i.coll / base * 100 : 100))))
+          }
+        });
+        t.append(b); cc.append(t)
+      }
+      if (me) { $('mxh').hidden = true; $('matrix').hidden = true; $('dth').textContent = 'Tu detalle' }
+      else if (!cs.length || !D.people.length) $('matrix').append(h('span', { class: 'mu' }, 'Aquí aparecerá la tabla cuando haya datos.'));
+      else {
+        const t = h('table', null, h('thead', null, h('tr', null, h('th', null, 'Persona'), cs.map(c => h('th', null, c.name)), h('th', null, 'Debe')))), b = h('tbody');
+        D.people.forEach(p => {
+          let debe = 0; const tr = h('tr', null, h('td', null, p.name));
+          cs.forEach(c => {
+            const r = info[c.id].rows[p.id];
+            if (!r) tr.append(h('td', { class: 'mu' }, '—'));
+            else if (r.self) tr.append(h('td', { class: 'ok' }, 'adelantó ' + mx(c.total)));
+            else { debe += r.rem; tr.append(h('td', { class: r.rem ? '' : 'ok' }, mx(r.pd) + ' / ' + mx(r.sh))) }
+          });
+          tr.append(h('td', { class: debe ? 'bad' : 'ok' }, debe ? mx(debe) : '✓')); b.append(tr)
+        });
+        t.append(b); $('matrix').append(t)
+      }
+      (me ? D.people.filter(p => p.id === D.me) : D.people).forEach(p => {
+        const mine = cs.filter(c => c.shares && c.shares[p.id] != null); let debe = 0, pagado = 0; const payers = {};
+        const body = h('div');
+        if (!mine.length) body.append(h('div', { class: 'mu' }, 'Sin conceptos asignados.'));
+        else {
+          const t = h('table', null, h('thead', null, h('tr', null, ['Concepto', 'Su parte', 'Pagado', 'Falta'].map(x => h('th', null, x))))), tb = h('tbody');
+          mine.forEach(c => {
+            const r = info[c.id].rows[p.id];
+            if (r.self) { tb.append(h('tr', null, h('td', null, c.name), h('td', null, mx(r.sh)), h('td', { class: 'ok', colspan: '2' }, 'Lo adelantó'))); return }
+            debe += r.rem; pagado += Math.min(r.sh, r.pd); if (r.rem) payers[c.payer] = 1;
+            tb.append(h('tr', null, h('td', null, c.name + ' → ' + nm(c.payer)), h('td', null, mx(r.sh)), h('td', null, mx(r.pd)), h('td', { class: r.rem ? 'bad' : 'ok' }, r.rem ? mx(r.rem) : '✓')))
+          });
+          t.append(tb); body.append(h('div', { class: 'tw' }, t));
+          body.append(h('div', { class: 'line row' }, h('span', { class: 'mu' }, 'Pagado ' + mx(pagado)), h('span', { class: debe ? 'big bad' : 'big ok' }, debe ? (me ? 'Te falta ' : 'Debe ') + mx(debe) : 'Al corriente ✓')));
+          Object.keys(payers).forEach(id => {
+            const q = D.people.find(x => x.id === id) || {};
+            body.append(h('div', { class: 'pay' }, h('b', null, 'Depositar a ' + (q.name || '?') + ': '), q.pay || 'pídele los datos de depósito'))
+          })
+        }
+        const cob = []; cs.filter(c => c.payer === p.id).forEach(c => { Object.keys(info[c.id].rows).forEach(pid => { const r = info[c.id].rows[pid]; if (!r.self && r.rem) cob.push([nm(pid), c.name, r.rem]) }) });
+        if (cob.length) body.append(h('div', { class: 'line' }, h('div', { class: 'mu' }, 'Por cobrar: ' + mx(cob.reduce((s, x) => s + x[2], 0))), cob.map(x => h('div', { class: 'mu' }, x[0] + ' · ' + x[1] + ' · ' + mx(x[2])))));
+        $('cards').append(h('div', { class: 'card' }, h('b', null, p.name), body));
+      });
+    }
+    const B = x => Uint8Array.from(atob(x), c => c.charCodeAt(0));
+    async function dec(E, em, pw) {
+      const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(em + '\n' + pw), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: B(E.s), iterations: E.i, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: B(E.v) }, key, B(E.c))));
+    }
+    async function enter(em, pw, remember, silent) {
+      em = em.trim().toLowerCase(); pw = pw.trim(); $('le').textContent = '';
+      let D = null;
+      try { for (const E of JSON.parse($('data').textContent)) { try { D = await dec(E, em, pw); break } catch (e) { } } } catch (e) { }
+      if (!D) { try { localStorage.removeItem('edc_cred') } catch (_) { } if (!silent) $('le').textContent = 'Correo o contraseña incorrectos.'; return }
+      if (remember) { try { localStorage.setItem('edc_cred', JSON.stringify([em, pw])) } catch (e) { } }
+      $('lock').hidden = true; $('app').hidden = false; start(D);
+    }
+    $('out').onclick = () => { try { localStorage.removeItem('edc_cred') } catch (e) { } location.reload() };
+    $('go').onclick = () => enter($('em').value, $('pw').value, $('rm').checked, false);
+    $('pw').onkeydown = e => { if (e.key === 'Enter') $('go').click() };
+    try { const c = JSON.parse(localStorage.getItem('edc_cred') || 'null'); if (c) enter(c[0], c[1], true, true) } catch (e) { }
+  </script>
 </body>
+
 </html>
